@@ -9,6 +9,9 @@
     "Productivity"
   ],
   "license": "MIT",
+  "engines": {
+    "node": ">=26.15.1"
+  },
   "commands": [
     {
       "name": "quick-fix",
@@ -84,7 +87,7 @@
     "@raycast/api": "^2.12.0"
   },
   "devDependencies": {
-    "@types/node": "26.6.5",
+    "@types/node": "^26.6.12",
     "typescript": "^7.0.2"
   },
   "scripts": {
