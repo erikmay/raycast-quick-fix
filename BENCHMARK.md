@@ -12,12 +12,12 @@ Signs of machine editing in the old outputs: colons that join clauses, removed t
 
 Final round, one blind judge, scale 1 to 10:
 
-| Prompt | Human | Easy to digest | Facts and nuance kept | Best in case | Output/input, long cases |
-|---|---:|---:|---:|---:|---:|
-| Previous prompt | 6.3 | 8.7 | 7.9 | 1 | 0.77 |
-| German-editor candidate | 8.1 | 7.9 | 9.5 | 5 | 0.84 |
-| AI-tells candidate | 7.8 | 8.3 | 8.6 | 1 | 0.78 |
-| Final (now the default) | 8.2 | 8.5 | 9.2 | 6 | 0.83 |
+| Prompt                  | Human | Easy to digest | Facts and nuance kept | Best in case | Output/input, long cases |
+| ----------------------- | ----: | -------------: | --------------------: | -----------: | -----------------------: |
+| Previous prompt         |   6.3 |            8.7 |                   7.9 |            1 |                     0.77 |
+| German-editor candidate |   8.1 |            7.9 |                   9.5 |            5 |                     0.84 |
+| AI-tells candidate      |   7.8 |            8.3 |                   8.6 |            1 |                     0.78 |
+| Final (now the default) |   8.2 |            8.5 |                   9.2 |            6 |                     0.83 |
 
 A first round with three blind judges and five prompts gave the same order for the previous prompt and the two expert candidates. The new prompt shortens long dictations by about 17% (before: 23%), because it keeps doubts, reasons and softeners. Median latency stayed at 1.3 to 1.5 s. Colon connectors, typographic apostrophes, dashes and semicolons fell to 0 in all runs.
 
@@ -29,16 +29,16 @@ The sample is small and model output varies between runs. Known weak points: a s
 
 A second run used the same prompt, cases, and method for OpenAI's GPT-6 models on the `openai/fast` and `openai/ultrafast` tiers. Gemini 3.8 Flash and GLM 5.3 Flash ran at the same time again for comparison. Claude Opus 5.5 graded these 8 configurations side by side, so the scores are comparable within this table but not exactly with the first table. Sol and Astra require reasoning and ran with `minimal` effort; the other GPT-6 models ran with `none`.
 
-| Config | p50 ms | p90 ms | max ms | Errors | URL/emoji fails | Quality (all) | Quality (voice) | $/1k req |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| glm-5.3-flash @fireworks | 834 | 1323 | 1615 | 0/54 | 0 | 9.0 | 7.8 | 0.04 |
-| gpt-6.1-sol @openai/ultrafast | 1225 | 1422 | 1739 | 0/54 | 0 | 9.4 | 8.8 | 6.69 |
-| gpt-6-luna @openai/fast | 1289 | 1656 | 2031 | 0/54 | 0 | 8.3 | 6.5 | 0.11 |
-| gpt-6-astra @openai/ultrafast | 1366 | 1802 | 2447 | 0/54 | 0 | 9.6 | 9.0 | 33.78 |
-| gpt-6.1-terra @openai/fast | 1525 | 1964 | 3272 | 0/54 | 0 | 9.1 | 7.0 | 1.11 |
-| gpt-6.1-terra @openai | 1740 | 2472 | 3347 | 0/54 | 0 | 8.9 | 7.8 | 0.56 |
-| gpt-6.1-sol @openai/fast | 1786 | 2461 | 2675 | 0/54 | 0 | 9.4 | 8.3 | 2.23 |
-| gemini-3.8-flash @ai-studio (current) | 2016 | 2650 | 6458 | 0/54 | 0 | 8.9 | 7.8 | 0.52 |
+| Config                                | p50 ms | p90 ms | max ms | Errors | URL/emoji fails | Quality (all) | Quality (voice) | $/1k req |
+| ------------------------------------- | -----: | -----: | -----: | -----: | --------------: | ------------: | --------------: | -------: |
+| glm-5.3-flash @fireworks              |    834 |   1323 |   1615 |   0/54 |               0 |           9.0 |             7.8 |     0.04 |
+| gpt-6.1-sol @openai/ultrafast         |   1225 |   1422 |   1739 |   0/54 |               0 |           9.4 |             8.8 |     6.69 |
+| gpt-6-luna @openai/fast               |   1289 |   1656 |   2031 |   0/54 |               0 |           8.3 |             6.5 |     0.11 |
+| gpt-6-astra @openai/ultrafast         |   1366 |   1802 |   2447 |   0/54 |               0 |           9.6 |             9.0 |    33.78 |
+| gpt-6.1-terra @openai/fast            |   1525 |   1964 |   3272 |   0/54 |               0 |           9.1 |             7.0 |     1.11 |
+| gpt-6.1-terra @openai                 |   1740 |   2472 |   3347 |   0/54 |               0 |           8.9 |             7.8 |     0.56 |
+| gpt-6.1-sol @openai/fast              |   1786 |   2461 |   2675 |   0/54 |               0 |           9.4 |             8.3 |     2.23 |
+| gemini-3.8-flash @ai-studio (current) |   2016 |   2650 |   6458 |   0/54 |               0 |           8.9 |             7.8 |     0.52 |
 
 GPT-6.1 Sol on `openai/ultrafast` is the new default. It matched or beat Gemini 3.8 Flash in quality, had a lower median, and a much smaller tail: its slowest request took 1.7 s against 6.5 s for Gemini. GPT-6 Astra had the best quality but was slower. GLM 5.3 Flash remains the fastest option with good quality.
 
@@ -48,21 +48,21 @@ The prompt now also cleans up voice transcriptions: it removes filler words and 
 
 Claude Opus 5.5 graded the first run of each case blind, on a scale of 1 to 10, comparing all candidates side by side. "Quality (voice)" covers only the 4 transcription cases. The quality sample is small (18 outputs per configuration), so differences below about 0.5 points are noise.
 
-| Config | p50 ms | p90 ms | max ms | Errors | URL/emoji fails | Quality (all) | Quality (voice) | $/1k req |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| gpt-oss-120b @groq | 418 | 923 | 1758 | 0/54 | 0 | 7.9 | 6.3 | 0.10 |
-| gpt-oss-120b @cerebras | 458 | 989 | 1756 | 0/54 | 0 | 8.2 | 7.0 | 0.23 |
-| gemini-3.5-flash-lite @ai-studio | 660 | 1046 | 2142 | 0/54 | 0 | 8.1 | 6.8 | 0.22 |
-| gemini-3.1-flash-lite @ai-studio | 700 | 1239 | 1935 | 0/54 | 0 | 8.1 | 7.0 | 0.15 |
-| glm-5.3-flash @fireworks | 928 | 1323 | 1758 | 0/54 | 0 | 8.8 | 7.5 | 0.04 |
-| gpt-5.4-mini @openai/fast | 994 | 1441 | 2274 | 0/54 | 0 | 8.3 | 7.0 | 0.93 |
-| gpt-5.4-nano @openai | 1187 | 1794 | 4030 | 0/54 | 0 | 7.3 | 7.8 | 0.12 |
-| claude-haiku-5.5 @anthropic | 1384 | 2558 | 3541 | 0/54 | 0 | 8.0 | 7.0 | 0.09 |
-| gemini-3.8-flash @vertex/global | 1707 | 3334 | 8729 | 0/54 | 0 | 9.1 | 8.5 | 0.50 |
-| mercury-3 @inception | 1935 | 4790 | 32797 | 0/54 | 1 | 8.0 | 6.3 | 0.36 |
-| gemini-3.8-flash @ai-studio/priority | 1936 | 2710 | 5506 | 0/54 | 0 | 9.3 | 9.0 | 0.94 |
-| qwen3.8-flash @alibaba | 2008 | 6213 | 7461 | 16/54 | 0 | 7.0 | 4.8 | 0.04 |
-| gemini-3.8-flash @ai-studio (current) | 2044 | 2848 | 5633 | 0/54 | 0 | 9.1 | 8.8 | 0.52 |
+| Config                                | p50 ms | p90 ms | max ms | Errors | URL/emoji fails | Quality (all) | Quality (voice) | $/1k req |
+| ------------------------------------- | -----: | -----: | -----: | -----: | --------------: | ------------: | --------------: | -------: |
+| gpt-oss-120b @groq                    |    418 |    923 |   1758 |   0/54 |               0 |           7.9 |             6.3 |     0.10 |
+| gpt-oss-120b @cerebras                |    458 |    989 |   1756 |   0/54 |               0 |           8.2 |             7.0 |     0.23 |
+| gemini-3.5-flash-lite @ai-studio      |    660 |   1046 |   2142 |   0/54 |               0 |           8.1 |             6.8 |     0.22 |
+| gemini-3.1-flash-lite @ai-studio      |    700 |   1239 |   1935 |   0/54 |               0 |           8.1 |             7.0 |     0.15 |
+| glm-5.3-flash @fireworks              |    928 |   1323 |   1758 |   0/54 |               0 |           8.8 |             7.5 |     0.04 |
+| gpt-5.4-mini @openai/fast             |    994 |   1441 |   2274 |   0/54 |               0 |           8.3 |             7.0 |     0.93 |
+| gpt-5.4-nano @openai                  |   1187 |   1794 |   4030 |   0/54 |               0 |           7.3 |             7.8 |     0.12 |
+| claude-haiku-5.5 @anthropic           |   1384 |   2558 |   3541 |   0/54 |               0 |           8.0 |             7.0 |     0.09 |
+| gemini-3.8-flash @vertex/global       |   1707 |   3334 |   8729 |   0/54 |               0 |           9.1 |             8.5 |     0.50 |
+| mercury-3 @inception                  |   1935 |   4790 |  32797 |   0/54 |               1 |           8.0 |             6.3 |     0.36 |
+| gemini-3.8-flash @ai-studio/priority  |   1936 |   2710 |   5506 |   0/54 |               0 |           9.3 |             9.0 |     0.94 |
+| qwen3.8-flash @alibaba                |   2008 |   6213 |   7461 |  16/54 |               0 |           7.0 |             4.8 |     0.04 |
+| gemini-3.8-flash @ai-studio (current) |   2044 |   2848 |   5633 |   0/54 |               0 |           9.1 |             8.8 |     0.52 |
 
 Mistral Small (`mistral`, `mistral/eu`) returned "Provider returned error" for every request. Gemini 3.8 Flash cannot disable reasoning ("Reasoning is mandatory"). Most of its requests used 0 reasoning tokens at `minimal` effort, but some used up to 400 tokens and took about 5 seconds. Its base latency is about 1.5 to 2 seconds even without reasoning.
 
@@ -76,10 +76,10 @@ Results:
 
 The first benchmark used 16 German and English spelling and grammar cases plus four repeated requests. It measured inference from a script, not the full Raycast hotkey-to-paste workflow.
 
-| Configuration | Median response | p95 response | Exact outputs | Errors |
-|---|---:|---:|---:|---:|
-| Original `pi` with GPT-5.6 Luna | 4,676.8 ms | 5,879.9 ms | 85% | 0 |
-| Direct OpenRouter with Gemini 3.8 Flash on Google AI Studio | 1,174.3 ms | 5,649.5 ms | 95% | 0 |
+| Configuration                                               | Median response | p95 response | Exact outputs | Errors |
+| ----------------------------------------------------------- | --------------: | -----------: | ------------: | -----: |
+| Original `pi` with GPT-5.6 Luna                             |      4,676.8 ms |   5,879.9 ms |           85% |      0 |
+| Direct OpenRouter with Gemini 3.8 Flash on Google AI Studio |      1,174.3 ms |   5,649.5 ms |           95% |      0 |
 
 Manual review found no clear grammar error in the Gemini results. Its one non-exact output was an acceptable punctuation variant that preserved meaning, language, informal tone, and the emoji. OpenRouter reported $0.013475 for the 20 Gemini requests.
 

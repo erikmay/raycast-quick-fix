@@ -1,4 +1,10 @@
-import { Clipboard, environment, getPreferenceValues, getSelectedText, showHUD } from "@raycast/api";
+import {
+  Clipboard,
+  environment,
+  getPreferenceValues,
+  getSelectedText,
+  showHUD,
+} from "@raycast/api";
 import { spawn } from "node:child_process";
 import { join } from "node:path";
 
@@ -98,7 +104,10 @@ async function selectAll(): Promise<void> {
 
 function systemEvents(command: string): Promise<void> {
   return new Promise<void>((resolve, reject) => {
-    const child = spawn("/usr/bin/osascript", ["-e", `tell application "System Events" to ${command}`]);
+    const child = spawn("/usr/bin/osascript", [
+      "-e",
+      `tell application "System Events" to ${command}`,
+    ]);
     child.on("error", reject);
     child.on("close", (code) =>
       code === 0 ? resolve() : reject(new Error(`osascript exited with ${code}`)),
@@ -120,11 +129,11 @@ type CapturedText = { text: string; selectionReady?: Promise<void> };
 
 async function readFocusedText(): Promise<{ kind: "selected" | "field"; text: string } | null> {
   return new Promise((resolve) => {
-    const child = spawn("/usr/bin/osascript", [
-      "-l",
-      "JavaScript",
-      join(environment.assetsPath, "read-focused-text.js"),
-    ], { timeout: 1_500 });
+    const child = spawn(
+      "/usr/bin/osascript",
+      ["-l", "JavaScript", join(environment.assetsPath, "read-focused-text.js")],
+      { timeout: 1_500 },
+    );
     let output = "";
     child.stdout.on("data", (chunk) => (output += chunk));
     child.on("error", () => resolve(null));
@@ -174,7 +183,9 @@ function stripCodeFences(text: string): string {
 // Sentence punctuation directly after a URL is not part of it. The model may
 // add a period after a URL that ends a sentence.
 function extractUrls(text: string): string[] {
-  return (text.match(/https?:\/\/[^\s)\]]+/g) ?? []).map((url) => url.replace(/[.,;:!?'"’”]+$/, ""));
+  return (text.match(/https?:\/\/[^\s)\]]+/g) ?? []).map((url) =>
+    url.replace(/[.,;:!?'"’”]+$/, ""),
+  );
 }
 
 function assertPreservedTokens(original: string, fixed: string): void {
@@ -182,8 +193,10 @@ function assertPreservedTokens(original: string, fixed: string): void {
   const fixedUrls = extractUrls(fixed);
   const emojis = original.match(/\p{Extended_Pictographic}/gu) ?? [];
   const fixedEmojis = fixed.match(/\p{Extended_Pictographic}/gu) ?? [];
-  if (JSON.stringify(urls) !== JSON.stringify(fixedUrls)) throw new Error("The model changed a URL");
-  if (JSON.stringify(emojis) !== JSON.stringify(fixedEmojis)) throw new Error("The model changed an emoji");
+  if (JSON.stringify(urls) !== JSON.stringify(fixedUrls))
+    throw new Error("The model changed a URL");
+  if (JSON.stringify(emojis) !== JSON.stringify(fixedEmojis))
+    throw new Error("The model changed an emoji");
   if (/\[[^\]]+\]\(https?:\/\//.test(fixed)) throw new Error("The model added a Markdown link");
 }
 
@@ -192,7 +205,8 @@ async function fixText(prefs: Preferences, text: string): Promise<string> {
   if (!apiKey) throw new Error("Set your OpenRouter API key in Raycast preferences");
   const model = prefs.openRouterModel?.trim() || DEFAULT_MODEL;
   const providerSlug = prefs.providerSlug?.trim() || DEFAULT_PROVIDER_SLUG;
-  if (!/^[a-z0-9-]+(\/[a-z0-9-]+)*$/.test(providerSlug)) throw new Error("Invalid OpenRouter provider slug");
+  if (!/^[a-z0-9-]+(\/[a-z0-9-]+)*$/.test(providerSlug))
+    throw new Error("Invalid OpenRouter provider slug");
 
   let reasoningEffort: Exclude<Preferences["reasoningEffort"], "automatic"> | undefined;
   if (!prefs.reasoningEffort || prefs.reasoningEffort === "automatic") {
@@ -232,7 +246,9 @@ async function fixText(prefs: Preferences, text: string): Promise<string> {
   const result = (await response.json()) as OpenRouterResponse;
   if (!response.ok) {
     if (result.error?.message?.includes("No allowed providers are available")) {
-      throw new Error(`No route for ${model} via ${providerSlug}. Check OpenRouter provider and privacy settings`);
+      throw new Error(
+        `No route for ${model} via ${providerSlug}. Check OpenRouter provider and privacy settings`,
+      );
     }
     throw new Error(result.error?.message ?? `OpenRouter returned HTTP ${response.status}`);
   }
