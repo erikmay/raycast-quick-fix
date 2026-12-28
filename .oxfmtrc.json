@@ -1,4 +1,8 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "ignorePatterns": ["dist/**", "raycast-env.d.ts"]
+  "ignorePatterns": [
+    "dist/**",
+    "raycast-env.d.ts",
+    "**/*.sops.yaml"
+  ]
 }
